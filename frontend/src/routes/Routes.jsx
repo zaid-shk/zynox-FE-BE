@@ -11,9 +11,14 @@ const Projects = lazy(() => import("../pages/dashboard/components/Projects"));
 const Overview = lazy(() => import("../pages/dashboard/components/Overview"));
 const Task = lazy(() => import("../pages/dashboard/components/Task"));
 const Setting = lazy(() => import("../pages/dashboard/components/Setting"));
+const ProjectDetails = lazy(
+  () => import("../pages/dashboard/components/ProjectDetails"),
+);
+const TaskDetails = lazy(
+  () => import("../pages/dashboard/components/TaskDetails"),
+);
 import ProtectedRoute from "./ProtectedRoute";
 import PublicRoute from "./PublicRoute";
-import ProjectDetails from "../pages/dashboard/components/ProjectDetails";
 
 const Routess = () => {
   const navigate = useNavigate();
@@ -67,6 +72,10 @@ const Routess = () => {
               <Route path="projects" element={<Projects />} />
               <Route path="projects/:projectId" element={<ProjectDetails />} />
               <Route path="tasks" element={<Task />} />
+              <Route
+                path="/dashboard/tasks/:taskId"
+                element={<TaskDetails />}
+              />
               <Route path="setting" element={<Setting />} />
             </Route>
           </Route>

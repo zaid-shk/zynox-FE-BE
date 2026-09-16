@@ -12,11 +12,21 @@ export const projectApi = async () => {
 };
 
 export const createProject = async (formData) => {
-  const response = await apiClient.post("/api/v1/project/", formData, {
-    headers: {
-      token,
+  const response = await apiClient.post(
+    "/api/v1/project/",
+    {
+      title: formData.title,
+      description: formData.description,
+      status: formData.status,
+      color: formData.color,
+      fav: formData.fav,
     },
-  });
+    {
+      headers: {
+        token,
+      },
+    },
+  );
 
   // console.log(formData);
 

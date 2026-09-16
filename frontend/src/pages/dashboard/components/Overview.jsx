@@ -52,10 +52,13 @@ const Overview = () => {
     };
 
     const taskCall = async () => {
-      const { tasks } = await taskApi();
+      const  tasks  = await taskApi();
+      console.log(tasks);
+
       dispatch(setTasks(tasks));
 
       const { active } = await activeTasksApi();
+
       dispatch(setActiveTasks(active));
     };
 

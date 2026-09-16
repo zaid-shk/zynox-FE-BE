@@ -3,7 +3,7 @@ import { isFavorite, createProject } from "../../../api/Projects";
 import { useProjects } from "../../../hooks/redux";
 import { ListFilter, TextAlignStart, Plus, Star, X } from "lucide-react";
 import { useDispatch } from "react-redux";
-import { toggleFavorite } from "../../../redux/slices/projectSlice";
+import { addProject, toggleFavorite } from "../../../redux/slices/projectSlice";
 import { useNavigate } from "react-router";
 
 const Projects = () => {
@@ -57,9 +57,9 @@ const Projects = () => {
     try {
       const result = await createProject(formData);
 
-      dispatch(result.project);
+      dispatch(addProject(result));
 
-      console.log(result.project);
+      console.log(result);
 
       setShowForm(false);
 
