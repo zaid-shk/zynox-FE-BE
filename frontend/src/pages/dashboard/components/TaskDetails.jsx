@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import {
   ArrowLeft,
   CalendarDays,
@@ -7,7 +7,6 @@ import {
   Clock3,
   Edit3,
   MessageSquare,
-  MoreHorizontal,
   Trash2,
   User,
   X,
@@ -37,15 +36,11 @@ const TaskDetails = () => {
     dueDate: "",
   });
 
-  console.log(formData);
-
   const tasksEdit = async (e) => {
     e.preventDefault();
-    const editTasks = await editTaskApi(taskId, formData);
-    console.log(editTasks);
-    dispatch(updateTask(editTasks));
-
-    // showEditModal(true);
+    await editTaskApi(taskId, formData);
+    dispatch(updateTask({ ...task, ...formData }));
+    setShowEditModal(false);
   };
 
   const deleteTaskHandler = async () => {
@@ -136,23 +131,6 @@ const TaskDetails = () => {
       ...prev,
       [name]: value,
     }));
-  };
-
-  // -----------------------------
-  // Submit
-  // -----------------------------
-  const handleSubmit = (e) => {
-    e.preventDefault();
-
-    console.log("Task ID:", taskId);
-    console.log("Updated Task:", formData);
-
-    // API yaha connect karna
-    //
-    // const result = await updateTask(taskId, formData);
-    // dispatch(updateTaskRedux(result));
-
-    setShowEditModal(false);
   };
 
   return (

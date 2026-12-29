@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { isFavorite, createProject } from "../../../api/Projects";
 import { useProjects } from "../../../hooks/redux";
 import { ListFilter, TextAlignStart, Plus, Star, X } from "lucide-react";
@@ -57,7 +57,7 @@ const Projects = () => {
     try {
       const result = await createProject(formData);
 
-      dispatch(addProject(result));
+      dispatch(addProject(result.project));
 
       console.log(result);
 

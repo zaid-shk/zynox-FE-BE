@@ -1,4 +1,3 @@
-import React from "react";
 import Sidebar from "../../layout/Sidebar";
 import Dashboard from "./components/Dashboard";
 

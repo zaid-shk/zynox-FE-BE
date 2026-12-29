@@ -1,18 +1,13 @@
-import { Navigate, Outlet, useNavigate } from "react-router";
+import { Navigate, Outlet } from "react-router";
 import { useEffect, useState } from "react";
 import meApi from "../api/Me";
 import { useDispatch } from "react-redux";
 import { setUser } from "../redux/slices/authSlices";
-// import { projectApi } from "../api/Projects";
-
-const API_URL =
-  import.meta.env.VITE_BACKEND_API || "http://localhost:3000/api/v1";
 
 const ProtectedRoute = () => {
   const dispatch = useDispatch();
   const [loading, setLoading] = useState(true);
   const [authenticated, setAuthenticated] = useState(false);
-  const navigate = useNavigate();
 
   useEffect(() => {
     const checkAuth = async () => {
@@ -25,20 +20,9 @@ const ProtectedRoute = () => {
       }
 
       try {
-        const response = await meApi();
-
-        if (!response.ok) {
-          localStorage.removeItem("token");
-          setAuthenticated(false);
-          setLoading(false);
-          return;
-        }
-
-        const user = await response.json();
+        const user = await meApi();
         dispatch(setUser(user));
-
         setAuthenticated(true);
-        navigate("/dashboard");
       } catch (error) {
         localStorage.removeItem("token");
         setAuthenticated(false);
@@ -49,14 +33,14 @@ const ProtectedRoute = () => {
     };
 
     checkAuth();
-  }, []);
+  }, [dispatch]);
 
   if (loading) {
     return <div>Loading...</div>;
   }
 
   if (!authenticated) {
-    return <Navigate to="/login" replace />;
+    return <Navigate to="/" replace />;
   }
 
   return <Outlet />;

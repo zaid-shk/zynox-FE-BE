@@ -1,22 +1,23 @@
-import React from "react";
 import { useState } from "react";
 import signUpApi from "../../api/SignUp";
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
 
 const Signup = () => {
+  const navigate = useNavigate();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
-  const [signUp, setSignUp] = useState({
+  const [form, setForm] = useState({
     name: "",
     username: "",
     email: "",
     password: "",
+    confirmPassword: "",
   });
-  console.log(signUp);
+
   const inputHandler = (e) => {
     const { name, value } = e.target;
 
-    setSignUp((prev) => ({
+    setForm((prev) => ({
       ...prev,
       [name]: value,
     }));
@@ -24,18 +25,26 @@ const Signup = () => {
 
   const submitHandler = async (e) => {
     e.preventDefault();
-    console.log(e);
+
+    if (form.password !== form.confirmPassword) {
+      setError("Passwords do not match");
+      return;
+    }
 
     try {
       setLoading(true);
+      setError("");
 
-      await signUpApi(signUp);
+      await signUpApi(form);
+
+      navigate("/login");
     } catch (error) {
-      setError(error.message || "Someting went worng");
+      setError(error.response?.data?.message || error.message || "Something went wrong");
     } finally {
       setLoading(false);
     }
   };
+
   return (
     <form
       onSubmit={submitHandler}
@@ -46,7 +55,7 @@ const Signup = () => {
         required
         name="name"
         placeholder="name"
-        value={signUp.name}
+        value={form.name}
         className="border bg-gray-700 w-50 px-3 py-2 outline-0"
         onChange={inputHandler}
       />
@@ -55,7 +64,7 @@ const Signup = () => {
         required
         name="username"
         placeholder="UserName"
-        value={signUp.username}
+        value={form.username}
         className="border bg-gray-700 w-50 px-3 py-2 outline-0"
         onChange={inputHandler}
       />
@@ -64,7 +73,7 @@ const Signup = () => {
         name="email"
         required
         placeholder="you@example.com"
-        value={signUp.email}
+        value={form.email}
         onChange={inputHandler}
         className="border bg-gray-700 w-50 px-3 py-2 outline-0"
       />
@@ -72,16 +81,23 @@ const Signup = () => {
         type="password"
         name="password"
         required
-        value={signUp.password}
+        value={form.password}
         placeholder="Password"
         onChange={inputHandler}
         className="border bg-gray-700 w-50 px-3 py-2 outline-0"
       />
       <input
-        type="text"
-        placeholder="Conform Password"
+        type="password"
+        name="confirmPassword"
+        required
+        value={form.confirmPassword}
+        placeholder="Confirm Password"
+        onChange={inputHandler}
         className="border bg-gray-700 w-50 px-3 py-2 outline-0"
       />
+
+      {error && <p className="text-sm text-red-400">{error}</p>}
+
       <button
         type="submit"
         disabled={loading}

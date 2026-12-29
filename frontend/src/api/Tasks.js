@@ -1,5 +1,5 @@
 import { apiClient } from "./ApiClient";
-import { token } from "../utils/Token";
+import { getToken } from "../utils/Token";
 
 export const createTaskApi = async (formData) => {
   const createTask = apiClient.post(
@@ -9,32 +9,31 @@ export const createTaskApi = async (formData) => {
       description: formData.description,
       priority: formData.priority,
       status: formData.status,
-      duedate: formData.duedate,
+      dueDate: formData.dueDate,
     },
-    { headers: { token } },
+    { headers: { token: getToken() } },
   );
 
   return createTask;
 };
+
 export const taskApi = async () => {
   const response = await apiClient.get(`/api/v1/task/`, {
     headers: {
-      token,
+      token: getToken(),
     },
   });
 
-  console.log(response.data.tasks);
   return response.data.tasks;
 };
 
 export const activeTasksApi = async () => {
   const avtiveTasks = await apiClient.get(`/api/v1/task/activetasks`, {
     headers: {
-      token,
+      token: getToken(),
     },
   });
 
-  // console.log(response.data);
   return avtiveTasks.data;
 };
 
@@ -42,19 +41,17 @@ export const editTaskApi = async (taskId, formData) => {
   const editTask = await apiClient.post(
     `/api/v1/task/edit/${taskId}`,
     formData,
-    { headers: { token } },
+    { headers: { token: getToken() } },
   );
-  console.log(editTask.data);
 
   return editTask.data;
 };
 
 export const deleteTaskApi = async (taskId) => {
   const deleteTask = apiClient.delete(`/api/v1/task/${taskId}`, {
-    headers: { token },
+    headers: { token: getToken() },
   });
 
-  console.log(deleteTask);
   return deleteTask;
 };
 
@@ -64,8 +61,7 @@ export const completeTaskApi = async (taskId, newStatus) => {
     {
       status: newStatus,
     },
-    { headers: { token } },
+    { headers: { token: getToken() } },
   );
   return completeTask;
 };
-// export default taskApi;

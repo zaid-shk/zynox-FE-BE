@@ -1,16 +1,15 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { Search, RotateCcwClock, Bell } from "lucide-react";
 import { useUser, useProjects, useTasks } from "../hooks/redux";
 import { useNavigate } from "react-router";
 
 const Navbar = () => {
-  const { avatar } = useUser();
+  const avatar = useUser()?.avatar;
   const projects = useProjects();
   const tasks = useTasks();
   const navigate = useNavigate();
 
   const [searchQuery, setSearchQuery] = useState("");
-  console.log(projects, tasks);
 
   // Search Results
   const searchResults = [
@@ -56,12 +55,12 @@ const Navbar = () => {
             <div className="absolute left-0 top-11 z-50 max-h-80 w-full overflow-y-auto rounded-lg border border-[#2b2c31] bg-[#1b1d26] p-2 shadow-xl">
               {searchResults.length > 0 ? (
                 <div className="flex flex-col gap-1">
-                  {searchResults.map((item, index) => (
+                  {searchResults.map((item) => (
                     <div
                       key={`${item.type}-${item.id}`}
                       onClick={() => {
                         if (item.type === "Task") {
-                          navigate(`/dashboard/task/${item.id}`);
+                          navigate(`/dashboard/tasks/${item.id}`);
                         }
 
                         setSearchQuery("");

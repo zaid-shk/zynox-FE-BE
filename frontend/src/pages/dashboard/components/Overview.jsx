@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import { useEffect } from "react";
 import {
   useActiveTasks,
   useCompleteProject,
@@ -30,7 +30,8 @@ import { setActiveTasks, setTasks } from "../../../redux/slices/taskSlice";
 
 const Overview = () => {
   const dispatch = useDispatch();
-  const { name } = useUser();
+  const user = useUser();
+  const name = user?.name || "there";
 
   const projects = useProjects();
   const completeProjects = useCompleteProject();
@@ -52,8 +53,7 @@ const Overview = () => {
     };
 
     const taskCall = async () => {
-      const  tasks  = await taskApi();
-      console.log(tasks);
+      const tasks = await taskApi();
 
       dispatch(setTasks(tasks));
 

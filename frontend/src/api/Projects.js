@@ -1,13 +1,13 @@
 import { apiClient } from "./ApiClient";
-import { token } from "../utils/Token";
+import { getToken } from "../utils/Token";
+
 export const projectApi = async () => {
   const response = await apiClient.get(`/api/v1/project/`, {
     headers: {
-      token,
+      token: getToken(),
     },
   });
 
-  //   console.log(response.data);
   return response.data.projects;
 };
 
@@ -23,35 +23,32 @@ export const createProject = async (formData) => {
     },
     {
       headers: {
-        token,
+        token: getToken(),
       },
     },
   );
 
-  // console.log(formData);
-
   return response.data;
 };
+
 export const completeProjectApi = async () => {
   const complete = await apiClient.get(`/api/v1/project/complete`, {
     headers: {
-      token,
+      token: getToken(),
     },
   });
 
-  //   console.log(response.data);
   return complete.data.complete;
 };
 
 export const isFavorite = async (projectId, fav) => {
   const favorite = await apiClient.patch(
     `/api/v1/project/${projectId}/favorite`,
-
     {
       fav: fav,
     },
     {
-      headers: { token },
+      headers: { token: getToken() },
     },
   );
 
@@ -60,9 +57,8 @@ export const isFavorite = async (projectId, fav) => {
 
 export const deleteProjectApi = async (projectId) => {
   const deleteProject = await apiClient.delete(`/api/v1/project/${projectId}`, {
-    headers: { token },
+    headers: { token: getToken() },
   });
-  console.log(deleteProject);
 
   return deleteProject;
 };
@@ -76,18 +72,10 @@ export const editProjectApi = async (projectId, formData) => {
       status: formData.status,
       color: formData.color,
     },
-
     {
-      headers: { token },
+      headers: { token: getToken() },
     },
   );
 
-  console.log(editProject.data.project);
-
   return editProject.data.project;
 };
-
-// export default {
-//   projectApi,
-//   completeProjectApi,
-// };

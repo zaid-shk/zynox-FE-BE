@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { ArrowLeft, Heart, Save, Settings, Trash2, Users } from "lucide-react";
 import { useNavigate, useParams } from "react-router";
 import { useProjects } from "../../../hooks/redux";

@@ -1,17 +1,23 @@
-import axios from "axios";
+import { apiClient } from "./ApiClient";
 
 const meApi = async () => {
-  const API_URL =
-    import.meta.env.VITE_BACKEND_API || "http://localhost:3000/api/v1";
-
-  const token = localStorage.getItem("token");
-
-  const me = await fetch(`${API_URL}/user/me`, {
+  const response = await apiClient.get("/api/v1/user/me", {
     headers: {
-      token,
+      token: localStorage.getItem("token"),
     },
   });
-  return me;
+
+  return response.data;
+};
+
+export const updateProfileApi = async (formData) => {
+  const response = await apiClient.patch("/api/v1/user/updateprofile", formData, {
+    headers: {
+      token: localStorage.getItem("token"),
+    },
+  });
+
+  return response.data;
 };
 
 export default meApi;

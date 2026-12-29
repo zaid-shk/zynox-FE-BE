@@ -1,4 +1,3 @@
-import React from "react";
 import { useState } from "react";
 import { Link, useNavigate } from "react-router";
 import signInApi from "../../api/SignIn";
@@ -7,14 +6,15 @@ const SignIn = () => {
   const navigate = useNavigate();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
-  const [signUp, setSignUp] = useState({
+  const [form, setForm] = useState({
     email: "",
     password: "",
   });
+
   const inputHandler = (e) => {
     const { name, value } = e.target;
 
-    setSignUp((prev) => ({
+    setForm((prev) => ({
       ...prev,
       [name]: value,
     }));
@@ -22,27 +22,27 @@ const SignIn = () => {
 
   const submitHandler = async (e) => {
     e.preventDefault();
-    console.log(e);
 
     try {
       setLoading(true);
+      setError("");
 
-      const response = await signInApi(signUp);
-      console.log(response.success);
+      const response = await signInApi(form);
 
       if (response.success === true) {
-        console.log(response);
-        
         navigate("/dashboard", {
           replace: true,
         });
+      } else {
+        setError(response.message || "Sign in failed");
       }
     } catch (error) {
-      setError(error.message || "Someting went worng");
+      setError(error.response?.data?.message || error.message || "Something went wrong");
     } finally {
       setLoading(false);
     }
   };
+
   return (
     <form
       onSubmit={submitHandler}
@@ -53,7 +53,7 @@ const SignIn = () => {
         name="email"
         required
         placeholder="you@example.com"
-        value={signUp.email}
+        value={form.email}
         onChange={inputHandler}
         className="border bg-gray-700 w-50 px-3 py-2 outline-0"
       />
@@ -61,17 +61,20 @@ const SignIn = () => {
         type="password"
         name="password"
         required
-        value={signUp.password}
+        value={form.password}
         placeholder="Password"
         onChange={inputHandler}
         className="border bg-gray-700 w-50 px-3 py-2 outline-0"
       />
+
+      {error && <p className="text-sm text-red-400">{error}</p>}
+
       <button
         type="submit"
         disabled={loading}
         className="h-11 w-50 rounded-md bg-white px-4 text-sm font-semibold text-black transition hover:bg-gray-200 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60"
       >
-        {loading ? "Creating account..." : "Create Account"}
+        {loading ? "Signing in..." : "Sign In"}
       </button>
 
       <Link to={"/register"} className="text-white">

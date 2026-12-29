@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import {
   Search,
   ListFilter,
@@ -13,14 +13,14 @@ import { useNavigate } from "react-router";
 import { useProjects, useTasks } from "../../../hooks/redux";
 import { completeTaskApi, createTaskApi } from "../../../api/Tasks";
 import { useDispatch } from "react-redux";
-import { addTask, setTasks, updateTask } from "../../../redux/slices/taskSlice";
+import { addTask, updateTask } from "../../../redux/slices/taskSlice";
 
 const Task = () => {
   const [checkedTasks, setCheckedTasks] = useState([]);
   const [filter, setFilter] = useState("all");
   const [search, setSearch] = useState("");
   const [isCreateTaskOpen, setIsCreateTaskOpen] = useState(false);
-  const projects = useProjects();;
+  const projects = useProjects();
   const [taskForm, setTaskForm] = useState({
     title: "",
     description: "",
@@ -39,8 +39,6 @@ const Task = () => {
   const dispatch = useDispatch();
 
   const tasks = useTasks();
-
-  console.log(tasks);
 
   // ------------------------------------------------
   // Status Config
@@ -132,7 +130,7 @@ const Task = () => {
 
     const matchesFilter = filter === "all" || currentStatus === filter;
 
-    const matchesSearch = task.title
+    const matchesSearch = (task.title || "")
       .toLowerCase()
       .includes(search.toLowerCase());
 
